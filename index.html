@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>весёлые предсказания</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Arial, sans-serif;
+      background: pink;
+      text-align: center;
+      padding: 50px;
+      overflow: hidden;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #4a6cf7;
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+    button:hover {
+      background: #3a56c7;
+    }
+    #prediction {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #333;
+      min-height: 40px;
+      position: relative;
+      z-index: 2;
+    }
+    .emoji {
+      position: absolute;
+      font-size: 24px;
+      animation: float 10s linear infinite;
+      opacity: 0.8;
+    }
+    @keyframes float {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+      }
+      to {
+        transform: translateY(-10vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="position:relative;z-index:2">нажми для предсказания 🌟</h1>
+  <button onclick="showPrediction()">получить</button>
+  <div id="prediction"></div>
+
+  <script>
+    const predictions = [
+      "сегодня тебя ждёт что-то приятное 😄",
+      "улыбнись — это заразительно 🌸",
+      "ожидай маленьких радостей 💖",
+      "в ближайшее время случится что-то смешное 😂",
+      "твоя улыбка делает день ярче ✨",
+      "сегодня можно устроить мини-праздник 🎉",
+      "будь готова к неожиданным сюрпризам 🎁",
+      "сделай что-то спонтанное и весёлое 🌈",
+      "твоё настроение повлияет на всех вокруг 😎",
+      "ожидай много приятных мелочей 💫",
+      "сегодня день для шуток и хорошего настроения ⚡",
+      "не забудь похвалить себя сегодня 🌟"
+    ];
+
+    function showPrediction() {
+      const random = Math.floor(Math.random() * predictions.length);
+      document.getElementById("prediction").innerText = predictions[random];
+    }
+
+    // создаём летающие смайлы
+    const emojis = ["✨","🌸","💖","😂","😍","⚡","🎉","🌈","😎","🔥"];
+    for (let i = 0; i < 30; i++) {
+      let span = document.createElement("span");
+      span.className = "emoji";
+      span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + "vw";
+      span.style.animationDuration = (5 + Math.random() * 10) + "s";
+      span.style.fontSize = (16 + Math.random() * 24) + "px";
+      document.body.appendChild(span);
+    }
+  </script>
+</body>
+</html>
